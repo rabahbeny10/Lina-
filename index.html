@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#fff0f3">
+<title>A Birthday Surprise for Lina 🎀</title>
+<style>
+:root{--pink:#fff0f3;--pink2:#ffd7df;--red:#b91f42;--wine:#78152d;--cream:#fffaf5;--ink:#542432}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;color:var(--ink);font-family:Georgia,'Times New Roman',serif;background:linear-gradient(135deg,#fff7f8,#ffe5eb 48%,#fff8f0);overflow-x:hidden}
+body:before,body:after{content:"";position:fixed;inset:-25%;pointer-events:none;z-index:-1}
+body:before{background:radial-gradient(ellipse at 20% 25%,#ffc4d244,transparent 28%),radial-gradient(ellipse at 80% 70%,#f8a6ba44,transparent 30%),radial-gradient(ellipse at 55% 5%,#fff 0 1px,transparent 2px);background-size:auto,auto,34px 34px;animation:ambient 18s ease-in-out infinite alternate}
+body:after{background:linear-gradient(115deg,transparent 42%,#ffffff55 50%,transparent 58%);transform:translateX(-65%);animation:shine 12s ease-in-out infinite}
+@keyframes ambient{to{transform:translate3d(3%, -2%,0) scale(1.05)}}
+@keyframes shine{0%,55%{transform:translateX(-75%)}100%{transform:translateX(75%)}}
+button{font:inherit}
+.page{min-height:100vh;display:grid;place-items:center;padding:28px 16px;position:relative}
+.decor{position:fixed;pointer-events:none;opacity:.68;color:#d64b6b;font-size:clamp(22px,4vw,38px);animation:float 7s ease-in-out infinite;filter:drop-shadow(0 5px 8px #b91f4220)}
+.decor:nth-child(1){top:8%;left:8%}.decor:nth-child(2){top:20%;right:9%;animation-delay:1s}.decor:nth-child(3){bottom:13%;left:12%;animation-delay:2s}.decor:nth-child(4){bottom:8%;right:12%;animation-delay:3s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-8deg)}50%{transform:translateY(-24px) rotate(14deg)}}
+.sparkle{position:fixed;z-index:0;pointer-events:none;color:#d84c70;opacity:0;animation:twinkle 4.8s ease-in-out infinite}
+@keyframes twinkle{0%,100%{opacity:0;transform:scale(.4) rotate(0)}45%{opacity:.75;transform:scale(1.15) rotate(35deg)}}
+.cake-badge{font-size:clamp(30px,6vw,46px);display:inline-block;margin:8px 0 2px;filter:drop-shadow(0 7px 8px #b91f4222);animation:cakeBob 2.8s ease-in-out infinite}
+.candle-scene{margin:18px auto 22px;padding:18px 14px 15px;max-width:330px;background:linear-gradient(145deg,#fff3f5,#ffe3e9);border:1px solid #f3c5d0;border-radius:22px;box-shadow:inset 0 1px #fff}
+.candle-cake{font-size:76px;line-height:1.2;display:block;filter:drop-shadow(0 8px 8px #a72d4b20)}
+.flames{display:flex;justify-content:center;align-items:flex-end;gap:29px;height:42px;margin-bottom:-3px}
+.candle{position:relative;width:12px;height:30px;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(135deg,#fff 0 5px,#ee8ca4 5px 9px);box-shadow:0 2px 5px #a72d4b22}
+.flame{position:absolute;left:2px;top:-17px;width:8px;height:14px;border-radius:80% 10% 70% 70%;background:radial-gradient(ellipse at 50% 65%,#fff5a6 0 20%,#ffb52e 45%,#ff713d 78%);box-shadow:0 0 11px 3px #ffb34788;transform:rotate(4deg);transform-origin:50% 100%;animation:flicker .65s ease-in-out infinite alternate}
+.candle:nth-child(2) .flame{animation-delay:.2s}.candle:nth-child(3) .flame{animation-delay:.4s}
+@keyframes flicker{from{transform:scale(.85) rotate(-7deg);opacity:.75}to{transform:scale(1.12) rotate(7deg);opacity:1}}
+.wish-note{min-height:26px;margin:10px 0 0!important;font-size:14px!important;color:#a33350;font-style:italic}
+@keyframes cakeBob{0%,100%{transform:translateY(0) rotate(-3deg)}50%{transform:translateY(-8px) rotate(3deg)}}
+.bunting{display:flex;justify-content:center;gap:9px;margin:3px auto 12px;max-width:310px}
+.bunting i{display:block;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-top:19px solid #e87591;filter:drop-shadow(0 2px 2px #b91f4220);animation:flagWave 1.8s ease-in-out infinite alternate}
+.bunting i:nth-child(2n){border-top-color:#bd2d50;animation-delay:.3s}.bunting i:nth-child(3n){border-top-color:#f4b8c5;animation-delay:.6s}
+@keyframes flagWave{to{transform:translateY(4px) rotate(8deg)}}
+.letter-confetti{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.letter-confetti span{position:absolute;color:#d94d70;opacity:.35;animation:drift 8s ease-in-out infinite}
+.letter-confetti span:nth-child(1){top:9%;left:7%;font-size:22px}.letter-confetti span:nth-child(2){top:18%;right:8%;font-size:27px;animation-delay:1s}.letter-confetti span:nth-child(3){bottom:18%;left:10%;font-size:24px;animation-delay:2s}.letter-confetti span:nth-child(4){bottom:9%;right:9%;font-size:21px;animation-delay:3s}
+@keyframes drift{50%{transform:translateY(-13px) rotate(18deg);opacity:.75}}
+.message{position:relative}
+.message>*:not(.letter-confetti){position:relative;z-index:1}
+.card{width:min(100%,680px);text-align:center;background:rgba(255,250,247,.88);border:1px solid #f3c5d0;border-radius:28px;padding:clamp(24px,6vw,52px);box-shadow:0 22px 70px #a72d4b1a;position:relative;overflow:hidden;animation:cardArrive 1.1s cubic-bezier(.2,.8,.2,1) both}
+.card:before{content:"";position:absolute;inset:9px;border:1px solid #f5d5dc;border-radius:21px;pointer-events:none;z-index:2}
+.card:after{content:"";position:absolute;inset:-60% -80%;pointer-events:none;background:linear-gradient(110deg,transparent 42%,#fff9 50%,transparent 58%);transform:translateX(-65%) rotate(8deg);animation:cardShimmer 9s ease-in-out infinite;z-index:0}
+@keyframes cardShimmer{0%,62%{transform:translateX(-75%) rotate(8deg)}100%{transform:translateX(75%) rotate(8deg)}}
+.card{isolation:isolate}
+@keyframes cardArrive{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
+.eyebrow{font:600 11px/1.4 Arial,sans-serif;letter-spacing:.28em;text-transform:uppercase;color:#a94a60}
+h1{font-size:clamp(38px,8vw,66px);font-weight:normal;line-height:1.04;margin:12px 0;color:var(--red)}
+.subtitle{font-size:17px;line-height:1.7;color:#80505b;margin:0 auto 26px;max-width:430px}
+.bow{font-size:50px;display:block;margin-bottom:8px;filter:drop-shadow(0 5px 5px #b91f4220);animation:bowSway 3.2s ease-in-out infinite;transform-origin:50% 70%}
+@keyframes bowSway{0%,100%{transform:rotate(-7deg) scale(1)}50%{transform:rotate(7deg) scale(1.08)}}
+.envelope-wrap{display:grid;place-items:center;margin:22px auto 16px;min-height:210px}
+.envelope{width:min(270px,75vw);height:170px;position:relative;display:block;border:0;background:transparent;cursor:pointer;filter:drop-shadow(0 14px 14px #8e244022);transition:transform .25s;animation:envelopeHover 3s ease-in-out infinite}
+@keyframes envelopeHover{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-10px) rotate(1deg)}}
+.envelope:hover{transform:translateY(-5px) rotate(-1deg)}
+.open-toggle{position:absolute;opacity:0;pointer-events:none}
+.open-toggle:checked ~ #envelopeWrap{display:none}
+.open-toggle:checked ~ #tap{display:none}
+.open-toggle:not(:checked) ~ #message{display:none}
+.open-toggle:checked ~ #message{display:block;animation:rise .8s ease both}
+.open-toggle:checked ~ #envelopeWrap .flap{transform:rotateX(180deg)}
+.env-back{position:absolute;inset:12px 0 0;background:#c72e50;border-radius:9px}
+.env-front{position:absolute;inset:45px 0 0;background:#e85c78;clip-path:polygon(0 0,50% 60%,100% 0,100% 100%,0 100%);border-radius:0 0 9px 9px}
+.flap{position:absolute;inset:12px 0 auto;height:100px;background:#f08096;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .8s ease;z-index:3;border-radius:8px 8px 0 0}
+.seal{position:absolute;z-index:4;left:50%;top:82px;transform:translateX(-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#fff0f3;color:#bd2448;font-size:23px;border:2px solid #f5b8c5;transition:opacity .3s;animation:sealPulse 1.8s ease-in-out infinite}
+@keyframes sealPulse{0%,100%{box-shadow:0 0 0 0 #fff0f366}50%{box-shadow:0 0 0 11px #fff0f300}}
+.envelope.open .flap{transform:rotateX(180deg);z-index:0}.envelope.open .seal{opacity:0}
+.tap{font:12px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#a94a60}
+.hidden{display:none}
+.message{animation:rise .8s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.message h2{font-size:clamp(30px,6vw,44px);font-weight:normal;color:var(--red);margin:8px 0 20px;animation:titleGlow 3s ease-in-out infinite}
+@keyframes titleGlow{0%,100%{text-shadow:0 0 0 #f4a9ba00}50%{text-shadow:0 0 18px #ef9bad88}}
+.message p{font-size:17px;line-height:1.9;margin:13px auto;max-width:500px}
+.signature{font-style:italic;color:#a33350;margin-top:25px!important}
+.divider{color:#d34b6a;letter-spacing:.5em;margin:25px 0}
+.countdown{margin:30px auto 0;max-width:440px}
+.count-title{font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a94a60;margin-bottom:13px}
+.timer{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.time{background:#fff0f3;border:1px solid #f5d0d8;border-radius:14px;padding:13px 5px;animation:tileFloat 3.4s ease-in-out infinite}
+.time:nth-child(2){animation-delay:.25s}.time:nth-child(3){animation-delay:.5s}.time:nth-child(4){animation-delay:.75s}
+@keyframes tileFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.time strong{display:block;font-size:clamp(22px,5vw,30px);font-weight:normal;color:#a82042}
+.time span{font:10px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#98616c}
+.footer{font:11px Arial,sans-serif;color:#a77a82;margin-top:28px;letter-spacing:.08em}
+.replay{margin-top:22px;border:1px solid #d75b76;border-radius:999px;padding:11px 20px;background:transparent;color:#a82042;cursor:pointer}
+.replay:hover{background:#fff0f3}
+.confetti{position:fixed;top:-20px;pointer-events:none;animation:fall linear forwards;z-index:10}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:.2}}
+.ambient-float{position:fixed;z-index:0;pointer-events:none;bottom:-40px;color:#d94d70;opacity:0;animation:floatUp linear forwards;filter:drop-shadow(0 4px 8px #b91f4222)}
+@keyframes floatUp{0%{opacity:0;transform:translate3d(0,0,0) rotate(-15deg) scale(.7)}12%{opacity:.62}85%{opacity:.55}100%{opacity:0;transform:translate3d(var(--drift),-115vh,0) rotate(35deg) scale(1.25)}}
+.burst{position:fixed;z-index:12;pointer-events:none;color:#d94d70;animation:burstOut 1.8s cubic-bezier(.15,.7,.2,1) forwards;text-shadow:0 2px 8px #d94d7055}
+@keyframes burstOut{0%{opacity:0;transform:translate(0,0) scale(.2) rotate(0)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.5) rotate(160deg)}}
+@media(max-width:420px){.card{border-radius:22px}.timer{gap:5px}.time{padding:11px 2px}}
+</style>
+</head>
+<body>
+<div class="decor">♡</div><div class="decor">✿</div><div class="decor">🎀</div><div class="decor">♡</div>
+<div class="sparkle" style="top:16%;left:28%;animation-delay:.2s">✧</div>
+<div class="sparkle" style="top:68%;right:25%;animation-delay:1.7s">✦</div>
+<div class="sparkle" style="bottom:20%;left:42%;animation-delay:2.8s">✧</div>
+<div class="sparkle" style="top:42%;right:7%;animation-delay:3.4s">✦</div>
+<main class="page">
+<section class="card" aria-live="polite">
+  <span class="bow">🎀</span>
+  <div class="bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="cake-badge" aria-hidden="true">🧁</div>
+  <div class="eyebrow">A little something made for you</div>
+  <h1>For Lina</h1>
+  <p class="subtitle">A tiny birthday surprise, wrapped with warm wishes and a little cherry-bow magic.</p>
+  <input type="checkbox" id="openLetter" class="open-toggle">
+  <div class="envelope-wrap" id="envelopeWrap">
+    <label class="envelope" for="openLetter" aria-label="Open your birthday letter">
+      <span class="env-back"></span><span class="flap"></span><span class="env-front"></span><span class="seal">♥</span>
+    </label>
+  </div>
+  <div class="tap" id="tap">Tap the envelope to open your surprise</div>
+  <div class="message" id="message">
+    <div class="letter-confetti" aria-hidden="true"><span>✿</span><span>♡</span><span>✧</span><span>🎀</span></div>
+    <div class="bunting" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="cake-badge" aria-label="Birthday cake">🎂</div>
+    <div class="divider">✧ ♡ ✧</div>
+    <h2>Happy Birthday, Lina!</h2>
+    <p>Wishing you a beautiful year filled with happiness, laughter, unforgettable memories, and endless reasons to smile.</p>
+    <p>May all your dreams come true, and may this new chapter of your life bring you wonderful surprises and amazing moments.</p>
+    <p>You deserve all the happiness in the world, today and always.</p>
+    <p>Enjoy your special day and never stop shining!</p>
+    <p class="signature">With warmest wishes! ❤️🎀</p>
+    <div class="candle-scene" id="candleScene">
+      <div class="flames" aria-hidden="true"><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span><span class="candle"><i class="flame"></i></span></div>
+      <span class="candle-cake" aria-hidden="true">🎂</span>
+      <p class="wish-note" id="wishNote" aria-live="polite">Close your eyes and make a little wish…</p>
+    </div>
+    <div class="divider">✧ ♡ ✧</div>
+    <div class="countdown">
+      <div class="count-title">A little countdown to your day</div>
+      <div class="timer">
+        <div class="time"><strong id="days">--</strong><span>Days</span></div>
+        <div class="time"><strong id="hours">--</strong><span>Hours</span></div>
+        <div class="time"><strong id="minutes">--</strong><span>Minutes</span></div>
+        <div class="time"><strong id="seconds">--</strong><span>Seconds</span></div>
+      </div>
+    </div>
+    <button class="replay" id="replay">Read the letter again</button>
+  </div>
+  <div class="footer">MADE WITH KINDNESS · JUST FOR LINA</div>
+</section>
+</main>
+<script>
+const openLetter=document.getElementById('openLetter');
+function sparkleBurst(){const symbols=['✦','✧','♡','✿','✨','🎀'];const rect=document.querySelector('.card').getBoundingClientRect();const cx=rect.left+rect.width/2,cy=rect.top+rect.height*.43;for(let i=0;i<34;i++){const el=document.createElement('span');el.className='burst';el.textContent=symbols[i%symbols.length];el.style.left=cx+'px';el.style.top=cy+'px';el.style.setProperty('--x',(Math.cos(i/34*Math.PI*2)*(90+Math.random()*170))+'px');el.style.setProperty('--y',(Math.sin(i/34*Math.PI*2)*(80+Math.random()*170))+'px');el.style.fontSize=(13+Math.random()*18)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),1900)}}
+function ambientFloat(){const symbols=['♡','✧','✿','🌸','🎀'];const el=document.createElement('span');el.className='ambient-float';el.textContent=symbols[Math.floor(Math.random()*symbols.length)];el.style.left=Math.random()*100+'vw';el.style.setProperty('--drift',(Math.random()*140-70)+'px');el.style.animationDuration=(9+Math.random()*8)+'s';el.style.fontSize=(13+Math.random()*18)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),18000)}
+setInterval(ambientFloat,950);for(let i=0;i<8;i++)setTimeout(ambientFloat,i*350);
+function celebrate(){sparkleBurst();const bits=['♡','✿','🎀','♥','✧','🌸'];for(let i=0;i<42;i++){const el=document.createElement('span');el.className='confetti';el.textContent=bits[Math.floor(Math.random()*bits.length)];el.style.left=Math.random()*100+'vw';el.style.animationDuration=(3.5+Math.random()*4)+'s';el.style.animationDelay=(Math.random()*.8)+'s';el.style.fontSize=(14+Math.random()*20)+'px';document.body.appendChild(el);setTimeout(()=>el.remove(),8500)}}
+openLetter.addEventListener('change',()=>{if(openLetter.checked)celebrate()});
+document.getElementById('replay').addEventListener('click',()=>{openLetter.checked=false;document.getElementById('wishNote').textContent='Close your eyes and make a little wish…';window.scrollTo({top:0,behavior:'smooth'})});
+function updateCountdown(){const now=new Date();let target=new Date(now.getFullYear(),1,2,0,0,0);if(now>=target)target=new Date(now.getFullYear()+1,1,2,0,0,0);let diff=Math.max(0,target-now);const vals=[Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];['days','hours','minutes','seconds'].forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,'0'))}
+updateCountdown();setInterval(updateCountdown,1000);
+</script>
+</body>
+</html>
